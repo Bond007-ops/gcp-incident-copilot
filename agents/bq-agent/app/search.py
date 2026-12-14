@@ -6,6 +6,7 @@ import os
 import re
 from dataclasses import dataclass
 
+import httpx
 from google import genai
 from google.api_core.exceptions import GoogleAPIError
 from google.auth.exceptions import GoogleAuthError
@@ -102,5 +103,5 @@ def find_similar_bugs(query: str) -> str:
         with bigquery.Client(project=settings.project, location=settings.region) as client:
             rows = nearest(client, settings, vector)
         return json.dumps(rows, ensure_ascii=False) if rows else "No matching bugs."
-    except (ValueError, GoogleAPIError, GoogleAuthError, errors.APIError, TimeoutError, OSError):
+    except (ValueError, GoogleAPIError, GoogleAuthError, errors.APIError, httpx.HTTPError, OSError):
         return "Bug search unavailable. No fix has been verified."

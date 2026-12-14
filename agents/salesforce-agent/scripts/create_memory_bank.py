@@ -14,7 +14,12 @@ def ensure_bank(client) -> str:
         raise RuntimeError(
             "Multiple banks share this display name. Select an existing ID explicitly."
         )
-    engine = matches[0] if matches else engines.create(config={"display_name": DISPLAY_NAME})
+    if matches:
+        print(f"Found {DISPLAY_NAME}")
+        engine = matches[0]
+    else:
+        print(f"Creating {DISPLAY_NAME}")
+        engine = engines.create(config={"display_name": DISPLAY_NAME})
     bank_id = engine.api_resource.name.rsplit("/", 1)[-1]
     if not bank_id.isdecimal():
         raise ValueError("Unexpected engine resource name")

@@ -155,8 +155,26 @@ For an independent runtime check, use the API resource in the ignored metadata f
 ```bash
 source .env
 resource="$(jq -er .remote_agent_runtime_id agents/github-agent/deployment_metadata.json)"
+cd agents/github-agent
 agents-cli run --url "https://$REGION-aiplatform.googleapis.com/v1/$resource" \
   --mode adk "Find the google/adk-python repository"
+```
+
+To test the bug specialist over A2A, use an authorized machine with a route to the cluster's VPC and a Kubernetes context set to the example cluster. Run this block from the repository root.
+
+```bash
+ip="$(kubectl -n bq-agent get service bq-agent -o jsonpath='{.status.loadBalancer.ingress[0].ip}')"
+cd agents/bq-agent
+agents-cli run --url "http://$ip:8080" --mode a2a "Have we seen a memory leak in a background worker?"
+```
+
+For an interactive development session, `agents-cli install` and `agents-cli playground` run from a service directory with its required environment exported. For example, the BigQuery agent can be tested locally after seeding by running the following from the repository root. The developer needs ADC, dataset read permission, BigQuery job creation and prediction access. Keep the playground on localhost.
+
+```bash
+source scripts/config.sh
+cd agents/bq-agent
+agents-cli install
+agents-cli playground
 ```
 
 If a request fails, check the service identity and invoker grants, the A2A card's advertised URL, PSC connectivity, indexing status and matching embedding dimensions. Inspect service logs without enabling prompt capture or printing tokens.

@@ -8,7 +8,10 @@ from a2a.types import Message, Part, Role, SendMessageRequest
 from app import memory
 from app.agent import generate_memories_callback
 from app.app_utils.a2a import _user_scoped_request_converter
+from google.adk.events import Event
 from google.adk.memory import InMemoryMemoryService
+from google.adk.sessions import Session
+from google.genai import types
 from scripts.create_memory_bank import DISPLAY_NAME, ensure_bank
 
 
@@ -76,3 +79,25 @@ def test_create_reuse_or_reject_ambiguous_bank(count):
     else:
         assert ensure_bank(client) == "123"
     assert client.agent_engines.create.call_count == int(count == 0)
+
+
+async def test_cross_conversation_recall_is_isolated_by_delegated_user():
+    store = InMemoryMemoryService()
+    first = _user_scoped_request_converter(context({"user_id": "reader-a"}, "first"))
+    event = Event(
+        author="user",
+        content=types.Content(
+            role="user", parts=[types.Part(text="My team maintains the payments service.")]
+        ),
+    )
+    await store.add_session_to_memory(
+        Session(app_name="app", user_id=first.user_id, id=first.session_id, events=[event])
+    )
+
+    async def recall(user):
+        request = _user_scoped_request_converter(context({"user_id": user}, "new"))
+        result = await store.search_memory(app_name="app", user_id=request.user_id, query="team")
+        return [part.text for m in result.memories for part in m.content.parts if part.text]
+
+    assert await recall("reader-a") == ["My team maintains the payments service."]
+    assert await recall("reader-b") == []

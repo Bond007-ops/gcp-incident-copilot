@@ -123,7 +123,10 @@ async def attach_a2a_routes(
                 id=agent.name,
                 name=agent.name.replace("_", " ").title(),
                 description=agent.description,
-                tags=["engineering", "investigation"],
+                tags=["bigquery", "incident-retrieval"],
+                examples=[
+                    "A background worker leaks memory as job volume rises. Have we seen this before?"
+                ],
             )
         ],
     )

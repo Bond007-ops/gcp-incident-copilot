@@ -31,9 +31,15 @@ The published source was rebuilt from the completed configuration and adapted AD
 | `make validate` | Terraform syntax and provider schema validation | No cloud plan or resource creation |
 | [CI](https://github.com/Bond007-ops/gcp-incident-copilot/actions/workflows/checks.yml) | Repeatable checks for pushes and pull requests | Runs in the GitHub-hosted environment when Actions is enabled |
 
-The initial release passed **74 local tests** across the five independently locked services and setup helpers. Terraform validation, Ruff, ShellCheck and the four local Agents CLI deployment preflights passed. Checks requiring live cloud credentials were skipped.
+The reconstructed project passed **76 local tests** across the five independently locked services and setup helpers. Terraform validation, Ruff, ShellCheck and the four local Agents CLI deployment preflights passed. Checks requiring live cloud credentials were skipped.
 
 The example output in the README is a line-wrapped excerpt of the offline demo. A cloud answer depends on provider availability, indexing, model behavior and the records visible to each integration. The public reconstruction has not been redeployed into the closed project.
+
+### How the public configuration differs
+
+The temporary environment made the Stack Exchange and Salesforce endpoints publicly invokable and advertised an external GKE load balancer. The reproducible deployment limits Cloud Run invocation to the root service identity and connects to an internal GKE load balancer through Private Service Connect. This matters because the Salesforce endpoint accepts delegated user metadata.
+
+The original root used the platform-managed reasoning engine identity with Vertex AI User and Discovery Engine Viewer access. This version assigns those roles to a dedicated root account and limits secret access to the two integrations that need it. The original BigQuery table was already populated. Seeding in this repository is a separate, optional developer operation, and the running specialist has read-only dataset access.
 
 ## Reproduction cases
 

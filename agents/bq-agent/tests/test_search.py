@@ -1,6 +1,7 @@
 import json
 from unittest.mock import Mock
 
+import httpx
 import pytest
 from app import search
 from google.api_core.exceptions import Forbidden, NotFound
@@ -65,3 +66,10 @@ def test_seed_loads_vectors_in_document_mode(monkeypatch):
     args = client.load_table_from_json.call_args
     assert args.kwargs["job_config"].write_disposition == "WRITE_EMPTY"
     assert len(args.args[0][0]["description_embedding"]) == 768
+
+
+def test_embedding_transport_timeout_is_safe(monkeypatch):
+    monkeypatch.setenv("GOOGLE_CLOUD_PROJECT", CONFIG.project)
+    monkeypatch.setattr(search, "embed", Mock(side_effect=httpx.ReadTimeout("internal endpoint")))
+    output = search.find_similar_bugs("memory leak")
+    assert "unavailable" in output and "internal endpoint" not in output
