@@ -1,0 +1,26 @@
+[
+  {
+    "bug_id": "BUG-1001",
+    "title": "Worker fails at FastAPI startup",
+    "description": "FastAPI service returns 500 after a dependency upgrade. Workers fail while loading application settings at startup.",
+    "resolution": "Rebuild from the last known lockfile. Exercise the application lifespan in a smoke test before releasing the new dependency set."
+  },
+  {
+    "bug_id": "BUG-1004",
+    "title": "Connection budget exceeded under load",
+    "description": "Cloud SQL reports too many connections at peak load after new replicas start. The application creates a pool for every worker.",
+    "resolution": "Bound each pool using the total connection budget divided by maximum replicas and workers. Reserve capacity for administration and check for unreleased connections."
+  },
+  {
+    "bug_id": "BUG-1020",
+    "title": "Stale trust bundle after certificate rotation",
+    "description": "Internal services report an mTLS handshake failure and unknown certificate authority after a certificate rotation. Only older replicas fail.",
+    "resolution": "Compare the failing replica's trust bundle with the platform CA version. Refresh the bundle and roll one replica before expanding the rollout. Keep peer verification enabled."
+  },
+  {
+    "bug_id": "BUG-1051",
+    "title": "Unbounded background worker cache",
+    "description": "A background worker has a gradual memory leak. Memory grows with each unique job key and drops when the process restarts.",
+    "resolution": "Measure retained cache entries, cap the cache and expire completed job keys. Replay the workload and check for a memory plateau."
+  }
+]

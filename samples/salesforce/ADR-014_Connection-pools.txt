@@ -1,0 +1,3 @@
+ADR-014 | Connection pools
+
+Each Cloud SQL client must account for every worker process when allocating its connection pool. Document the calculation and reserve administrative headroom. Reject a rollout when its worst-case connection count exceeds the shared database budget.

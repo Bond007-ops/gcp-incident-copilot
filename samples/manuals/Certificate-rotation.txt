@@ -1,0 +1,3 @@
+Certificate rotation runbook
+
+For an mTLS handshake failure, compare the certificate chain and loaded trust-bundle version on a working and failing replica. Verify the hostname and validity period before replacing anything. After an approved bundle refresh, validate the canary with a clean connection and check handshake error rates for each service revision.

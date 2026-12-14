@@ -1,0 +1,3 @@
+Background worker memory
+
+Track retained heap and cache cardinality at equal job counts. If a memory leak tracks unique keys, expire completed keys and repeat the same workload. Compare steady-state memory with the previous build under identical concurrency.

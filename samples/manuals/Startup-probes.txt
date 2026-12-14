@@ -1,0 +1,3 @@
+FastAPI startup and Cloud Run probes
+
+Reproduce the failure with the deployed dependency lock. A startup failure can result in a failed health check before the first request reaches FastAPI. Bind the server to all interfaces on the service port. Distinguish a container that never listens from a request that returns HTTP 500.

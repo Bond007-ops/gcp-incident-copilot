@@ -1,0 +1,30 @@
+{
+  "github_agent": [
+    {
+      "id": "Example issue A",
+      "text": "mTLS handshake failure after certificate rotation persisted in workers that only read the trust bundle at startup."
+    },
+    {
+      "id": "Example issue B",
+      "text": "Cloud SQL connection count doubled when a new worker process created its own pool."
+    },
+    {
+      "id": "Example issue C",
+      "text": "A FastAPI dependency upgrade changed when settings were read during application startup."
+    }
+  ],
+  "stackexchange_agent": [
+    {
+      "id": "Example discussion A",
+      "text": "Compare the certificate chain sent by the server and the trust bundle mounted by a failing mTLS client."
+    },
+    {
+      "id": "Example discussion B",
+      "text": "A connection leak can resemble Cloud SQL pool exhaustion. Check whether idle connections return to the pool."
+    },
+    {
+      "id": "Example discussion C",
+      "text": "Measure background worker memory after a fixed number of jobs to isolate a growing cache."
+    }
+  ]
+}

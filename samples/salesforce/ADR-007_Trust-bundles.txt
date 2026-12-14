@@ -1,0 +1,3 @@
+ADR-007 | Trust bundles for internal mTLS
+
+The platform team publishes a versioned trust bundle from the internal certificate authority. Workload owners check the current bundle before a certificate rotation. Services must verify peer identity throughout a rollout. A canary with a new bundle must complete an mTLS handshake before the remaining replicas are updated.

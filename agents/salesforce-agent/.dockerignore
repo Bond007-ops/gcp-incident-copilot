@@ -1,0 +1,21 @@
+# The build context contains runtime code and the dependency manifest only.
+*
+!app/
+!app/**
+!Dockerfile
+!pyproject.toml
+!uv.lock
+!agents-cli-manifest.yaml
+**/.env*
+**/.adk/
+**/__pycache__/
+**/*.pyc
+**/*credentials*.json
+**/*secret*.json
+**/*token*.json
+**/*service*account*.json
+**/*.pem
+**/*.key
+**/*.log
+**/*.db
+**/*.sqlite*

@@ -1,0 +1,3 @@
+Cloud SQL connection budget
+
+When replica count increases, total connections can grow even though request volume is unchanged. Subtract the reserved connections from the database limit and divide by maximum replicas times workers per replica. Include overflow connections. Under representative load, verify both active connections and request latency.

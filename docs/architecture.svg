@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 548" width="1120" height="548" role="img" aria-labelledby="title desc">
+  <title id="title">How Incident Copilot investigates a question</title>
+  <desc id="desc">Code Assist extracts search terms. Five branches investigate known incidents, decision records, engineering manuals, upstream issues and community reports. An ADK join waits for every branch before Gemini writes one answer with sources.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#6990ad"/></marker>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif}
+      .label{fill:#9bbed7;font-size:14px;font-weight:bold;letter-spacing:2px}
+      .heading{fill:#f5fbff;font-size:21px;font-weight:bold}
+      .small{fill:#bcd0e4;font-size:17px}
+      .wire{fill:none;stroke:#6990ad;stroke-width:2.3;stroke-linejoin:round}
+      .flow{fill:none;stroke:#6990ad;stroke-width:2.3;marker-end:url(#arrow)}
+      .box{fill:#142943;stroke:#32516b;stroke-width:1.5}
+    </style>
+  </defs>
+  <rect width="1120" height="548" fill="#0b182b" rx="20"/>
+  <text class="label" x="34" y="39">INPUT &amp; ROUTING</text>
+  <text class="label" x="333" y="39">FIVE PARALLEL BRANCHES</text>
+  <text class="label" x="851" y="39">SYNTHESIS</text>
+  <path class="wire" d="M270 277H300 M300 101V453 M820 101V453"/>
+  <path class="flow" d="M820 277H848"/>
+  <g transform="translate(0 101)">
+    <path class="flow" d="M300 0H331"/>
+    <path class="wire" d="M787 0H820"/>
+    <circle cx="300" cy="0" r="4" fill="#75bed7"/>
+    <circle cx="820" cy="0" r="4" fill="#75bed7"/>
+    <rect class="box" x="335" y="-36" width="451" height="72" rx="12"/>
+    <text x="354" y="6" font-size="17" fill="#59d6c0" font-weight="bold">01</text>
+    <text x="399" y="-5" class="heading">Known incidents</text>
+    <text x="399" y="20" class="small">GKE · BigQuery vector search</text>
+  </g>
+  <g transform="translate(0 189)">
+    <path class="flow" d="M300 0H331"/>
+    <path class="wire" d="M787 0H820"/>
+    <circle cx="300" cy="0" r="4" fill="#75bed7"/>
+    <circle cx="820" cy="0" r="4" fill="#75bed7"/>
+    <rect class="box" x="335" y="-36" width="451" height="72" rx="12"/>
+    <text x="354" y="6" font-size="17" fill="#59d6c0" font-weight="bold">02</text>
+    <text x="399" y="-5" class="heading">Decision records &amp; memory</text>
+    <text x="399" y="20" class="small">Cloud Run · Salesforce Files · Memory Bank</text>
+  </g>
+  <g transform="translate(0 277)">
+    <path class="flow" d="M300 0H331"/>
+    <path class="wire" d="M787 0H820"/>
+    <circle cx="300" cy="0" r="4" fill="#75bed7"/>
+    <circle cx="820" cy="0" r="4" fill="#75bed7"/>
+    <rect class="box" x="335" y="-36" width="451" height="72" rx="12"/>
+    <text x="354" y="6" font-size="17" fill="#59d6c0" font-weight="bold">03</text>
+    <text x="399" y="-5" class="heading">Engineering manuals</text>
+    <text x="399" y="20" class="small">Vertex AI Search · Developer Knowledge MCP</text>
+  </g>
+  <g transform="translate(0 365)">
+    <path class="flow" d="M300 0H331"/>
+    <path class="wire" d="M787 0H820"/>
+    <circle cx="300" cy="0" r="4" fill="#75bed7"/>
+    <circle cx="820" cy="0" r="4" fill="#75bed7"/>
+    <rect class="box" x="335" y="-36" width="451" height="72" rx="12"/>
+    <text x="354" y="6" font-size="17" fill="#59d6c0" font-weight="bold">04</text>
+    <text x="399" y="-5" class="heading">Upstream issues</text>
+    <text x="399" y="20" class="small">Agent Runtime · GitHub MCP</text>
+  </g>
+  <g transform="translate(0 453)">
+    <path class="flow" d="M300 0H331"/>
+    <path class="wire" d="M787 0H820"/>
+    <circle cx="300" cy="0" r="4" fill="#75bed7"/>
+    <circle cx="820" cy="0" r="4" fill="#75bed7"/>
+    <rect class="box" x="335" y="-36" width="451" height="72" rx="12"/>
+    <text x="354" y="6" font-size="17" fill="#59d6c0" font-weight="bold">05</text>
+    <text x="399" y="-5" class="heading">Community reports</text>
+    <text x="399" y="20" class="small">Cloud Run · LangGraph · Stack Overflow</text>
+  </g>
+  <rect x="32" y="98" width="238" height="92" rx="12" class="box"/>
+  <text x="52" y="133" class="heading">Incident report</text>
+  <text x="52" y="162" class="small">Gemini Enterprise</text>
+  <path d="M151 190V214" class="flow"/>
+  <rect x="32" y="219" width="238" height="119" rx="12" fill="#103c42" stroke="#318e88" stroke-width="1.8"/>
+  <text x="52" y="253" class="heading">Code Assist</text>
+  <text x="52" y="282" class="small">Extract search terms</text>
+  <text x="52" y="310" class="small">Route via ADK</text>
+  <text x="33" y="393" class="small">Four remote A2A agents</text>
+  <text x="33" y="419" class="small">One local research agent</text>
+  <rect x="853" y="220" width="235" height="113" rx="12" fill="#103c42" stroke="#318e88" stroke-width="1.8"/>
+  <text x="874" y="255" class="heading">Join evidence</text>
+  <text x="874" y="282" class="small">ADK JoinNode</text>
+  <text x="874" y="309" class="small">Gemini synthesis</text>
+  <path d="M970 333V359" class="flow"/>
+  <rect x="853" y="364" width="235" height="125" rx="12" class="box"/>
+  <text x="874" y="399" class="heading">One response</text>
+  <text x="874" y="427" class="small">Likely cause, next</text>
+  <text x="874" y="451" class="small">check and sources</text>
+  <path d="M34 509H1086" stroke="#29415b"/>
+  <text x="34" y="532" class="small">Only the Salesforce branch receives the delegated user ID for memory retrieval.</text>
+</svg>
